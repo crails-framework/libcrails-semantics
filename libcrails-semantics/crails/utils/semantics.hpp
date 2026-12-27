@@ -1,6 +1,7 @@
 #ifndef  CRAILS_SEMANTICS_HPP
 # define CRAILS_SEMANTICS_HPP
 
+# include <string_view>
 # include <string>
 # include <list>
 
@@ -12,6 +13,7 @@ namespace Crails
   };
 
   bool        is_alphanumerical(char);
+  bool        case_insensitive_compare(const std::string_view, const std::string_view);
   std::string remove_duplicate_characters(const std::string&, char character);
   std::string underscore(const std::string&);
   std::string camelize(const std::string&, CamelizeOption = UpperCamelcase);

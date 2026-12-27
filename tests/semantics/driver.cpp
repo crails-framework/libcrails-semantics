@@ -23,6 +23,8 @@ int main()
   assert(Crails::strip("++strippable+", '+') == "strippable");
   assert(Crails::uppercase("Impots et prelevements sociaux 2024") == "IMPOTS ET PRELEVEMENTS SOCIAUX 2024");
   assert(Crails::lowercase("HAPPY Thursday!0~") == "happy thursday!0~");
+  assert(Crails::case_insensitive_compare("Always There", "alWaYs thEre"));
+  assert(!Crails::case_insensitive_compare("Always There", "Always There "));
 
   return 0;
 }

@@ -1,5 +1,6 @@
 #include "semantics.hpp"
 #include <algorithm>
+#include <cctype>
 
 using namespace std;
 
@@ -10,6 +11,20 @@ namespace Crails
     return (c >= 'A' && c <= 'Z')
         || (c >= 'a' && c <= 'z')
         || (c >= '0' && c <= '9');
+  }
+
+  bool case_insensitive_compare(const std::string_view a, const std::string_view b)
+  {
+    if (a.length() == b.length())
+    {
+      for (std::size_t i = 0 ; i < a.length() ; ++i)
+      {
+        if (std::tolower(static_cast<unsigned char>(a[i])) != std::tolower(static_cast<unsigned char>(b[i])))
+          return false;
+      }
+      return true;
+    }
+    return false;
   }
 
   string strip(const string_view str, char character)
