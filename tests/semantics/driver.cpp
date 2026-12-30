@@ -15,6 +15,18 @@ int main()
   assert(Crails::dasherize("   lettre a mots ") == "lettre-a-mots");
   assert(Crails::dasherize("LettreAMots") == "lettre-a-mots");
   assert(Crails::dasherize("_lettreA_mots") == "lettre-a-mots");
+  assert(Crails::slugify("Francis HUSTER") == "francis-huster");
+  assert(Crails::slugify("McDonald") == "mcdonald");
+  assert(Crails::slugify("  Jean-Pierre & Co !  ") == "jean-pierre-co");
+  assert(Crails::slugify("snake_case, 2027.") == "snake-case-2027");
+  assert(Crails::slugify("L'Anneau d'Amélie") == "l-anneau-d-amelie");
+  assert(Crails::slugify("ŒUVRE Æsir Straße") == "oeuvre-aesir-strasse");
+  assert(Crails::slugify("Antonín Dvořák") == "antonin-dvorak");
+  assert(Crails::slugify("E\xCC\x81" "cole") == "ecole"); // decomposed accent
+  assert(Crails::slugify("3×4") == "3-4");
+  assert(Crails::slugify("Москва live") == "Москва-live"); // other alphabets are kept as they are
+  assert(Crails::slugify("!!!") == "");
+  assert(Crails::slugify("") == "");
   assert(Crails::pluralize("one") == "ones");
   assert(Crails::pluralize("worry") == "worries");
   assert(Crails::singularize("ones") == "one");

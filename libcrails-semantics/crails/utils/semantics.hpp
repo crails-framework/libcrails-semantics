@@ -18,6 +18,7 @@ namespace Crails
   std::string underscore(const std::string&);
   std::string camelize(const std::string&, CamelizeOption = UpperCamelcase);
   std::string dasherize(const std::string&);
+  std::string slugify(const std::string_view);
   std::string humanize(const std::string&);
   std::string uppercase(std::string);
   std::string lowercase(std::string);
